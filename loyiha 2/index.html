@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroLift | Redefining Gravity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <div id="scroll-progress"></div>
+    <canvas id="bg-particles"></canvas>
+
+    <nav id="main-nav">
+        <div class="logo">AeroLift</div>
+        <div class="nav-links">
+            <a href="#showroom">Showroom</a>
+            <a href="#simulator">Simulator</a>
+            <a href="#services">Fleet</a>
+            <a href="#book">Reserve</a>
+        </div>
+    </nav>
+
+    <main>
+        <div id="wallet-hud">Credits: <span id="balance">500,000</span> CC</div>
+
+        <section class="hero">
+            <div class="scanned-overlay">Year 3040 | Sector 7-G</div>
+            <h1>Interstellar Mobility.<br>Reimagined.</h1>
+            <p>Welcome to the era of Aerolift. We provide the galaxy's first AI-controlled tachyon-stabilized
+                transportation network across 12 star systems.</p>
+            <div class="hero-actions">
+                <button class="cta-button"
+                    onclick="document.getElementById('simulator').scrollIntoView({behavior: 'smooth'})">Test Drive
+                    VR</button>
+                <button class="cta-button" style="border-color: var(--secondary); color: var(--secondary);"
+                    onclick="document.getElementById('showroom').scrollIntoView({behavior: 'smooth'})">Showroom</button>
+            </div>
+            <div class="hero-vehicle">
+                <!-- SVG Illustration of a futuristic vehicle -->
+                <svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00f2ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#b400ff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M100,250 L900,250 L850,200 L150,200 Z" fill="rgba(255,255,255,0.1)" stroke="url(#grad1)"
+                        stroke-width="2" />
+                    <ellipse cx="500" cy="230" rx="400" ry="80" fill="none" stroke="url(#grad1)" stroke-width="1"
+                        stroke-dasharray="10,5" />
+                    <circle cx="300" cy="270" r="20" fill="var(--primary)" opacity="0.5">
+                        <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="700" cy="270" r="20" fill="var(--primary)" opacity="0.5">
+                        <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                </svg>
+            </div>
+        </section>
+
+        <section id="services" class="reveal">
+            <h2 class="section-title">Our Services</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Antigravity Taxi</h3>
+                    <p>Urban transport evolved. Skip the gridlock with our fleet of automated taxi pods. Silent, safe,
+                        and lightning fast.</p>
+                </div>
+                <div class="card">
+                    <h3>Cargo Lift</h3>
+                    <p>Heavy duty floating transport for industrial needs. Move tons of material across the city in
+                        minutes, not hours.</p>
+                </div>
+                <div class="card">
+                    <h3>VIP Sky Transport</h3>
+                    <p>Ultra-premium travel experience. Glass-domed vehicles with luxury interiors for the elite
+                        commuter.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how" class="reveal">
+            <h2 class="section-title">Magnetic Field Technology</h2>
+            <div class="card" style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <p>Our propulsion systems utilize pulsed magnetic field stabilization. By creating a localized
+                    gravitational variance, our vehicles "fall" upwards, requiring 90% less energy than conventional
+                    flight.</p>
+                <div
+                    style="margin-top: 40px; height: 2px; width: 100%; background: linear-gradient(90deg, transparent, var(--primary), transparent);">
+                </div>
+            </div>
+        </section>
+
+        <section id="safety" class="reveal">
+            <h2 class="section-title">Safety & AI Control</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Neural Pilot AI</h3>
+                    <p>Every flight is managed by a decentralized AI network, ensuring zero collisions and optimal
+                        pathfinding.</p>
+                </div>
+                <div class="card">
+                    <h3>Redundancy Systems</h3>
+                    <p>Triple-layer magnetic stabilizers ensure a gentle landing even in the event of local power
+                        fluctuations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="showroom" class="reveal">
+            <h2 class="section-title">Showroom 3040</h2>
+            <div class="grid" id="market-grid">
+                <!-- Vehicle Card 1 -->
+                <div class="card market-card" data-price="120000" data-name="Pulsar X-1">
+                    <div class="car-preview pulsar"></div>
+                    <h3>Pulsar X-1</h3>
+                    <div class="specs">
+                        <div class="spec"><span>Speed</span> <span>0.8c</span></div>
+                        <div class="spec"><span>Range</span> <span>10 Ly</span></div>
+                    </div>
+                    <div class="price">120,000 <span>CC</span></div>
+                    <button class="cta-button buy-btn" style="width: 100%;">Acquire</button>
+                </div>
+                <!-- Vehicle Card 2 -->
+                <div class="card market-card" data-price="250000" data-name="Nebula Cruiser">
+                    <div class="car-preview nebula"></div>
+                    <h3>Nebula Cruiser</h3>
+                    <div class="specs">
+                        <div class="spec"><span>Speed</span> <span>1.2c</span></div>
+                        <div class="spec"><span>Range</span> <span>50 Ly</span></div>
+                    </div>
+                    <div class="price">250,000 <span>CC</span></div>
+                    <button class="cta-button buy-btn" style="width: 100%;">Acquire</button>
+                </div>
+                <!-- Vehicle Card 3 -->
+                <div class="card market-card" data-price="450000" data-name="Void Phantom">
+                    <div class="car-preview phantom"></div>
+                    <h3>Void Phantom</h3>
+                    <div class="specs">
+                        <div class="spec"><span>Speed</span> <span>2.5c</span></div>
+                        <div class="spec"><span>Range</span> <span>Unlimited</span></div>
+                    </div>
+                    <div class="price">450,000 <span>CC</span></div>
+                    <button class="cta-button buy-btn" style="width: 100%;">Acquire</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulator" class="reveal">
+            <h2 class="section-title">Flight Polygon VR</h2>
+            <div class="sim-container">
+                <div class="sim-controls-hint">Use [W A S D] or Arrows to navigate the Polygon</div>
+                <canvas id="sim-canvas"></canvas>
+                <div class="sim-stats">
+                    Speed: <span id="sim-speed">0</span> km/s | Altitude: <span id="sim-alt">0</span> m
+                </div>
+            </div>
+        </section>
+
+        <section id="book" class="reveal">
+            <h2 class="section-title">Book a Flight</h2>
+            <form id="launch-form">
+                <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="input-group">
+                        <label>Departure Terminal</label>
+                        <select required>
+                            <option value="" disabled selected>Select Terminal</option>
+                            <option>Sky Station Alpha</option>
+                            <option>Nexus Terminal</option>
+                            <option>Zenith Point</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Destination</label>
+                        <select required>
+                            <option value="" disabled selected>Select Destination</option>
+                            <option>Floating Gardens</option>
+                            <option>Orbit Mall</option>
+                            <option>Central Cloud District</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Service Class</label>
+                        <select required>
+                            <option value="" disabled selected>Select Class</option>
+                            <option>Economy Pod</option>
+                            <option>Business Cruiser</option>
+                            <option>VIP Phantom</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Date & Time</label>
+                        <input type="datetime-local" required>
+                    </div>
+                </div>
+                <button type="submit" class="cta-button" style="width: 100%; margin-top: 20px;">Confirm Launch
+                    Sequence</button>
+                <div id="form-feedback" class="feedback-message">
+                    🚀 Launch Request Confirmed! Your pod is being prepared at the departure terminal.
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="logo">AeroLift</div>
+        <p>&copy; 3040 AeroLift Interstellar. All systems operational.</p>
+        <div class="socials">
+            <a href="#">TW</a>
+            <a href="#">IG</a>
+            <a href="#">LI</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
